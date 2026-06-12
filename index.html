@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoumik Banik | Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Reset & Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0f0f11;
+            --text-color: #f5f5f7;
+            --accent-color: #007aff;
+            --card-bg: #1c1c1e;
+            --secondary-text: #86868b;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Pure CSS Top Animations --- */
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-down { animation: fadeInDown 1.2s ease-out forwards; }
+        .animate-up { animation: fadeInUp 1.2s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(15, 15, 17, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* --- Global Section Styles --- */
+        section { padding: 5rem 5%; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary-text);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- Hero / Introduction --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            
+            /* Background Image with Dark Overlay */
+            background: linear-gradient(rgba(15, 15, 17, 0.6), rgba(15, 15, 17, 0.8)), url("Hello, I'm Shoumik Banik.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.5rem; color: var(--secondary-text); margin-bottom: 30px; }
+        
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover { transform: scale(1.05); background-color: #0062cc; }
+
+        /* --- About Me --- */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- Vision & Mission --- */
+        .vm-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .vm-box {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 4px solid var(--accent-color);
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vm-box h3 { font-size: 1.8rem; margin-bottom: 15px; color: white; }
+
+        /* --- Softwares --- */
+        .software-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .software-tag {
+            background: var(--card-bg);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .software-tag:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* --- Generic Grid (Projects) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+            border: 1px solid var(--border-color);
+        }
+        .card:hover { transform: translateY(-10px); }
+        .card-img {
+            width: 100%;
+            height: 220px;
+            background-color: #2c2c2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-text);
+            overflow: hidden;
+        }
+        .card-content { padding: 1.5rem; }
+
+        /* --- Upgraded Reviews --- */
+        .review-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .review-text { 
+            font-style: italic; 
+            margin-bottom: 25px; 
+            color: #ddd; 
+            position: relative;
+            z-index: 1;
+        }
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #2c2c2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+        .reviewer-details h4 {
+            color: white;
+            margin-bottom: 3px;
+        }
+        .stars { color: #ffd700; font-size: 0.9rem; }
+
+        /* --- Upgraded Certificates --- */
+        .cert-card {
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+        .cert-card .card-img {
+            height: 200px;
+            background: linear-gradient(135deg, #222 0%, #111 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cert-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.8;
+        }
+        .cert-issuer {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .view-cert-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .view-cert-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* --- Upgraded Contact Section --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #2c2c2e;
+            border: 1px solid #3a3a3c;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--accent-color);
+        }
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+
+        /* Contact Info & Socials */
+        .contact-info-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .info-item i {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+            flex: 1;
+            min-width: 140px;
+        }
+        .social-btn:hover { transform: translateY(-3px); }
+        
+        .whatsapp-btn { background-color: #25D366; }
+        .instagram-btn { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .linkedin-btn { background-color: #0077b5; }
+
+        .thank-you-footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 2rem;
+        }
+        .thank-you-footer h2 {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .contact-container { grid-template-columns: 1fr; gap: 3rem; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="animate-down">
+        <a href="#home" class="logo">SB.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#vision">Vision & Mission</a>
+            <a href="#softwares">Softwares</a>
+            <a href="#work">Projects</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1 class="animate-down delay-1">Hello, I'm Shoumik Banik</h1>
+        <p class="animate-down delay-2">Video Editor | Motion Graphics | AI Content Creator</p>
+        <a href="#contact" class="btn animate-up delay-2">Hire Me</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="about-content reveal">
+            <p>I am a creative professional specializing in high-end video editing, 3D CGI, and AI content generation. Currently pursuing a BBA in Management, I blend my creative passion with strategic thinking. From crafting cinematic visuals to utilizing advanced AI tools, I focus on delivering engaging digital experiences that captivate audiences.</p>
+        </div>
+    </section>
+
+    <section id="vision">
+        <div class="vm-container">
+            <div class="vm-box reveal">
+                <h3>My Vision</h3>
+                <p>To redefine digital storytelling by seamlessly blending traditional video editing techniques with cutting-edge AI technology, creating visuals that leave a lasting impact on global audiences.</p>
+            </div>
+            <div class="vm-box reveal">
+                <h3>My Mission</h3>
+                <p>To consistently deliver high-quality, ultra-realistic motion graphics and content while constantly upgrading my skills across professional software and emerging AI platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="softwares">
+        <h2 class="section-title reveal">Softwares & Tools</h2>
+        <p class="section-subtitle reveal">The creative arsenal I use to bring ideas to life</p>
+        <div class="software-grid">
+            <div class="software-tag reveal">Adobe Premiere Pro</div>
+            <div class="software-tag reveal">After Effects</div>
+            <div class="software-tag reveal">DaVinci Resolve</div>
+            <div class="software-tag reveal">Filmora</div>
+            <div class="software-tag reveal">CapCut</div>
+            <div class="software-tag reveal">Affinity Suite</div>
+            <div class="software-tag reveal">HTML / CSS / JS</div>
+            <div class="software-tag reveal">Midjourney / Sora AI</div>
+            <div class="software-tag reveal">11 Labs</div>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2 class="section-title reveal">Selected Work</h2>
+        <div class="grid">
+            
+            <div class="card reveal">
+                <div class="card-img" style="padding: 0; background: #000;">
+                    <video src="Video Editor Showreel.mp4" autoplay loop muted playsinline controls style="width: 100%; height: 100%; object-fit: cover;"></video>
+                </div>
+                <div class="card-content">
+                    <h3>Showreel</h3>
+                    <p></p>
+                </div>
+            </div>
+            
+            <div class="card reveal">
+                <div class="card-img"></div>
+                <div class="card-content">
+                    <h3>Ultra-Realistic 3D AI</h3>
+                    <p>Cinematic visuals generated via prompt engineering.</p>
+                </div>
+            </div>
+            
+            <div class="card reveal">
+                <div class="card-img"></div>
+                <div class="card-content">
+                    <h3>Social Media Content</h3>
+                    <p>High-retention editing for YouTube channels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="section-title reveal">Client Reviews</h2>
+        <p class="section-subtitle reveal">What people are saying about my work</p>
+        <div class="grid">
+            <div class="review-card reveal">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="review-text">"Shoumik's video editing skills are next level. The motion graphics he added to my YouTube project completely transformed the video. Highly recommended!"</p>
+                <div class="reviewer-info">
+                    <div class="avatar">RD</div>
+                    <div class="reviewer-details">
+                        <h4>Rohan Desai</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="review-text">"Amazing work with AI tools! He delivered the project before the deadline and the visual quality was exactly what we needed for our brand campaign."</p>
+                <div class="reviewer-info">
+                    <div class="avatar">PS</div>
+                    <div class="reviewer-details">
+                        <h4>Priya Sharma</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="review-text">"Very professional and easy to work with. His understanding of color grading and transitions gave our documentary a very cinematic feel."</p>
+                <div class="reviewer-info">
+                    <div class="avatar">AC</div>
+                    <div class="reviewer-details">
+                        <h4>Amit Chatterjee</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 class="section-title reveal">Certifications</h2>
+        <p class="section-subtitle reveal">Professional achievements and learning milestones</p>
+        <div class="grid">
+            
+            <div class="card cert-card reveal">
+                <div class="card-img" style="padding: 0; background: transparent;">
+                    <img src="Advanced Video Editing.jpg" alt="Advanced Video Editing Certificate" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-content">
+                    <h3>Advanced Video Editing</h3>
+                    <p class="cert-issuer">Issued by: AQskill</p>
+                    <a href="#" class="view-cert-btn">View Credential</a>
+                </div>
+            </div>
+            
+            <div class="card cert-card reveal">
+                <div class="card-img" style="padding: 0; background: transparent;">
+                    <img src="Adobe Certified.jpg" alt="Adobe Certified Certificate" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-content">
+                    <h3>Adobe Certified</h3>
+                    <p class="cert-issuer">Issued by: Adobe</p>
+                    <a href="#" class="view-cert-btn">View Credential</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title reveal">Get In Touch</h2>
+        <p class="section-subtitle reveal">Have a project in mind? Let's talk about it.</p>
+        
+        <div class="contact-container reveal">
+            <form class="contact-form" action="#" method="POST">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject">
+                <textarea placeholder="Write your message here..." required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+
+            <div class="contact-info-side">
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email Me</strong><br>
+                        <span style="color: var(--secondary-text);">your.email@gmail.com</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Location</strong><br>
+                        <span style="color: var(--secondary-text);">Tufanganj, Cooch Behar, West Bengal</span>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://wa.me/+910000000000" target="_blank" class="social-btn whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://instagram.com/yourusername" target="_blank" class="social-btn instagram-btn">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-btn linkedin-btn">
+                        <i class="fab fa-linkedin-in"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="thank-you-footer reveal">
+        <h2>Thank You For Visiting!</h2>
+        <p style="color: var(--secondary-text);">Looking forward to collaborating with you.</p>
+        <p style="margin-top: 30px; font-size: 0.9rem; color: #555;">&copy; 2026 Shoumik Banik. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(40px)';
+                el.style.transition = 'all 0.8s ease-out';
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 
+            });
+
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
